@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barışalım mı? 💗</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #fff7fb, #ffc5dc);
+      color: #873653;
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      width: min(92%, 700px);
+      padding: 100px 15px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 35px;
+      font-size: clamp(26px, 6vw, 44px);
+      line-height: 1.35;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+    }
+
+    button {
+      border: none;
+      border-radius: 18px;
+      padding: 18px 30px;
+      font-size: 22px;
+      font-weight: bold;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    #yes {
+      background: #f43f87;
+      color: white;
+      box-shadow: 0 8px 25px #f43f8750;
+      z-index: 5;
+    }
+
+    #no {
+      background: white;
+      color: #873653;
+      z-index: 6;
+    }
+
+    #yes.growing {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: grid;
+      place-items: center;
+    }
+
+    #no.floating {
+      position: fixed;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    #yes.fullscreen {
+      inset: 0;
+      width: 100vw !important;
+      height: 100svh !important;
+      transform: none;
+      border-radius: 0;
+      font-size: clamp(60px, 15vw, 150px) !important;
+    }
+
+    .kitty {
+      position: fixed;
+      top: 15px;
+      width: clamp(75px, 19vw, 140px);
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .kitty-left {
+      left: 12px;
+      transform: rotate(-12deg);
+    }
+
+    .kitty-right {
+      right: 12px;
+      transform: rotate(12deg);
+    }
+
+    #result {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: none;
+      place-content: center;
+      padding: 25px;
+      text-align: center;
+      background: radial-gradient(circle, #fff5fa, #ffb7d3);
+    }
+
+    #result h2 {
+      max-width: 850px;
+      margin: 25px auto;
+      font-size: clamp(30px, 7vw, 65px);
+      line-height: 1.25;
+    }
+
+    .heart {
+      font-size: 85px;
+      animation: heartbeat 1s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      50% {
+        transform: scale(1.18);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .heart {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- İki köşede kullanılan fiyonklu kedi çizimi -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="kitty" viewBox="0 0 160 135">
+        <path
+          d="M29 56 L25 17 L62 36
+             Q80 30 99 36 L134 17 L132 59
+             Q147 77 137 100
+             Q125 124 80 124
+             Q35 124 23 101
+             Q12 77 29 56Z"
+          fill="white"
+          stroke="#49323c"
+          stroke-width="4"
+          stroke-linejoin="round"
+        />
+
+        <ellipse cx="55" cy="78" rx="4" ry="6" fill="#49323c"/>
+        <ellipse cx="105" cy="78" rx="4" ry="6" fill="#49323c"/>
+        <ellipse
+          cx="80" cy="90" rx="7" ry="5"
+          fill="#ffd75b" stroke="#49323c" stroke-width="2"
+        />
+
+        <path
+          d="M32 80 L8 75 M32 91 H6 M35 100 L12 109
+             M128 79 L152 74 M128 90 H154 M125 100 L148 109"
+          stroke="#49323c"
+          stroke-width="3"
+          stroke-linecap="round"
+        />
+
+        <path
+          d="M108 42 Q88 15 86 38
+             Q85 57 108 49
+             Q129 67 135 47
+             Q140 26 113 36Z"
+          fill="#ff4f91"
+          stroke="#49323c"
+          stroke-width="3"
+        />
+
+        <circle
+          cx="110" cy="43" r="8"
+          fill="#ff77aa" stroke="#49323c" stroke-width="3"
+        />
+      </symbol>
+    </defs>
+  </svg>
+
+  <svg class="kitty kitty-left" role="img" aria-label="Fiyonklu kedi">
+    <use href="#kitty"/>
+  </svg>
+
+  <svg class="kitty kitty-right" role="img" aria-label="Fiyonklu kedi">
+    <use href="#kitty"/>
+  </svg>
+
+  <main class="card" id="question">
+    <h1>
+      GALİBA BUGÜN SENİ KIZDIRDIM<br>
+      BARIŞALIM MI? 🥺
+    </h1>
+
+    <div class="buttons">
+      <button id="yes" type="button">EVET 💗</button>
+      <button id="no" type="button">HAYIR</button>
+    </div>
+  </main>
+
+  <section id="result" aria-live="polite">
+    <div class="heart">💖</div>
+    <h2>KABUL EDECEĞİNİ BİLİYORDUM</h2>
+  </section>
+
+  <script>
+    const yesButton = document.getElementById("yes");
+    const noButton = document.getElementById("no");
+    const question = document.getElementById("question");
+    const result = document.getElementById("result");
+
+    let clickCount = 0;
+    let startingWidth;
+    let startingHeight;
+
+    noButton.addEventListener("click", () => {
+      if (clickCount === 0) {
+        startingWidth = yesButton.offsetWidth;
+        startingHeight = yesButton.offsetHeight;
+      }
+
+      clickCount++;
+
+      const scale = Math.pow(1.6, clickCount);
+      const width = startingWidth * scale;
+      const height = startingHeight * scale;
+
+      yesButton.classList.add("growing");
+      noButton.classList.add("floating");
+
+      yesButton.style.width = width + "px";
+      yesButton.style.height = height + "px";
+      yesButton.style.fontSize = Math.min(22 * scale, 150) + "px";
+
+      if (
+        width >= window.innerWidth &&
+        height >= window.innerHeight
+      ) {
+        yesButton.classList.add("fullscreen");
+        noButton.hidden = true;
+      }
+    });
+
+    yesButton.addEventListener("click", () => {
+      question.hidden = true;
+      result.style.display = "grid";
+    });
+  </script>
+</body>
+</html>
